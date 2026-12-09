@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Report an Issue – CivicShield AI{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/civic.css') }}">
+{% endblock %}
+
+{% block content %}
+<section class="form-wrap">
+  <div class="form-card">
+    <h2>🏙️ Report an Urban Issue</h2>
+    <p class="form-sub">Help get unsafe public infrastructure fixed. You can track your complaint afterwards.</p>
+
+    <form method="POST" enctype="multipart/form-data" id="reportForm" novalidate>
+
+      <label for="category">Issue type</label>
+      <select id="category" name="category" required>
+        <option value="">-- Select a category --</option>
+        {% for key, label in categories.items() %}
+          <option value="{{ key }}" {{ 'selected' if form.get('category') == key }}>{{ label }}</option>
+        {% endfor %}
+      </select>
+
+      <label for="description">Description</label>
+      <textarea id="description" name="description" rows="5" maxlength="1000"
+                placeholder="Describe the problem and exactly where it is..." required>{{ form.get('description', '') }}</textarea>
+      <small class="hint"><span id="charCount">0</span>/1000 characters</small>
+
+      <label for="address">Address / landmark</label>
+      <input type="text" id="address" name="address" maxlength="255"
+             placeholder="e.g. Near City Bus Stop, Pimpri" value="{{ form.get('address', '') }}">
+
+      <div class="loc-row">
+        <button type="button" class="btn btn-outline" id="locBtn">📍 Use my current location</button>
+        <span id="locStatus" class="hint"></span>
+      </div>
+      <input type="hidden" id="latitude" name="latitude" value="{{ form.get('latitude', '') }}">
+      <input type="hidden" id="longitude" name="longitude" value="{{ form.get('longitude', '') }}">
+
+      <label for="photo">Photo (optional, JPG or PNG, max 5 MB)</label>
+      <input type="file" id="photo" name="photo" accept="image/jpeg,image/png">
+      <img id="preview" class="preview" alt="Photo preview" hidden>
+      <small id="photoError" class="hint bad"></small>
+      <div id="aiBox" class="ai-result ai-ok" hidden></div>
+      <input type="hidden" id="ai_category" name="ai_category" value="">
+      <button type="submit" class="btn btn-primary btn-block">Submit complaint</button>
+    </form>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/report_issue.js') }}"></script>
+{% endblock %}

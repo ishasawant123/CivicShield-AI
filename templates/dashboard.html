@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+{% block title %}Dashboard – CivicShield AI{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    <h2>Welcome, {{ session.get('user_name') }} 👋</h2>
+    <p class="sub">Your safety overview. The two modules are measured separately.</p>
+
+    <div class="grid-2 panels">
+
+      <!-- ========== URBAN SAFETY ========== -->
+      <div class="panel panel-urban">
+        <h3>🏙️ Urban Safety</h3>
+        <div class="stats">
+          <div class="stat"><b>{{ urban.total }}</b><span>Complaints submitted</span></div>
+          <div class="stat"><b>{{ urban.resolved }}</b><span>Resolved</span></div>
+          <div class="stat"><b>{{ urban.pending }}</b><span>Awaiting action</span></div>
+        </div>
+
+        {% if top_categories %}
+        <h4>Your most reported issues</h4>
+        <ul class="plain">
+          {% for c in top_categories %}
+            <li>{{ c.category|replace('_', ' ')|capitalize }} <span class="count">{{ c.n }}</span></li>
+          {% endfor %}
+        </ul>
+        {% endif %}
+
+        <h4>Recent complaints</h4>
+        {% if recent_complaints %}
+        <ul class="plain">
+          {% for c in recent_complaints %}
+            <li>
+              <strong>{{ c.complaint_no }}</strong> · {{ c.category|replace('_', ' ')|capitalize }}
+              <span class="badge badge-{{ c.status }}">{{ c.status|replace('_', ' ')|capitalize }}</span>
+            </li>
+          {% endfor %}
+        </ul>
+        {% else %}
+          <p class="empty-note">No complaints yet.</p>
+        {% endif %}
+
+        <div class="actions">
+          <a href="/report-issue" class="btn btn-primary">Report an issue</a>
+          <a href="/my-complaints" class="btn btn-outline">My complaints</a>
+        </div>
+      </div>
+
+      <!-- ========== DIGITAL SAFETY ========== -->
+      <div class="panel panel-cyber">
+        <h3>🔐 Digital Safety</h3>
+        <div class="stats">
+          <div class="stat"><b>{{ assess.taken }}</b><span>Assessments completed</span></div>
+          <div class="stat">
+            <b>{% if quiz.best is not none %}{{ quiz.best }}/{{ quiz.total }}{% else %}–{% endif %}</b>
+            <span>Best quiz score</span>
+          </div>
+          <div class="stat"><b>{{ threats.checked }}</b><span>Messages/links checked</span></div>
+        </div>
+
+        <h4>Latest assessment</h4>
+        {% if latest_assess %}
+          <p>
+            <strong>{{ latest_assess.score }}/100</strong> ·
+            {{ latest_assess.result|replace('_', ' ')|capitalize }}
+            {% if latest_assess.main_concern %}<br><small>Main concern: {{ latest_assess.main_concern }}</small>{% endif %}
+          </p>
+        {% else %}
+          <p class="empty-note">Not taken yet.</p>
+        {% endif %}
+
+        {% if threats.high %}
+          <p class="alert">⚠️ {{ threats.high }} of your checked items were rated high risk.</p>
+        {% endif %}
+
+        <h4>Recent checks</h4>
+        {% if recent_checks %}
+        <ul class="plain">
+          {% for t in recent_checks %}
+            <li>
+              <span class="excerpt-sm">{{ t.input_excerpt }}</span>
+              <span class="risk risk-{{ t.risk_level }}">{{ t.risk_level|capitalize }}</span>
+            </li>
+          {% endfor %}
+        </ul>
+        {% else %}
+          <p class="empty-note">No checks yet.</p>
+        {% endif %}
+
+        <div class="actions">
+          <a href="/threat-analyzer" class="btn btn-primary">Analyze a threat</a>
+          <a href="/risk-assessment" class="btn btn-outline">Assessment</a>
+          <a href="/awareness" class="btn btn-outline">Learn</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+{% endblock %}

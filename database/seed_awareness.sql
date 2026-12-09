@@ -1,0 +1,41 @@
+USE civicshield;
+
+INSERT INTO lessons (title, category, content) VALUES
+('Spotting phishing messages', 'phishing',
+'Phishing messages pretend to come from a bank, delivery company or government office.\nCommon signs: urgent threats ("account blocked in 24 hours"), links to unfamiliar websites, spelling mistakes, and requests for personal details.\nWhat to do: do not click. Open the official app or type the official website yourself.'),
+('Strong passwords and password managers', 'passwords',
+'Use a different password for every important account. Aim for 12 or more characters, or a passphrase of several random words.\nA password manager can create and remember unique passwords for you, so you only need to remember one strong master password.'),
+('Multifactor authentication (MFA)', 'mfa',
+'MFA asks for a second proof of identity, such as a code from an authenticator app, in addition to your password.\nEven if a scammer learns your password, they cannot log in without the second step. Turn it on for email, banking and social media first.'),
+('OTP and banking safety', 'banking',
+'An OTP, PIN or CVV is only for you. A genuine bank employee will never ask for it by call, SMS or chat.\nScammers often say they need an OTP to "cancel a transaction" or "send a refund". If someone asks, hang up and call the number printed on your card.'),
+('Safe use of public Wi-Fi', 'network',
+'Public Wi-Fi can be watched or imitated by attackers.\nAvoid banking or logging into important accounts on it. Use mobile data instead, and turn off automatic connection to open networks.'),
+('What to do if you are scammed', 'response',
+'Act quickly. Call your bank at once to block cards or transfers, and change the passwords of affected accounts.\nIn India, report at cybercrime.gov.in or call 1930. Keep screenshots, phone numbers and transaction details as evidence.');
+
+INSERT INTO quiz_questions (question_text, option_a, option_b, option_c, option_d, correct_option, explanation) VALUES
+('You get an SMS saying your bank account will be blocked unless you click a link. What should you do?',
+ 'Click the link and update your details', 'Reply to ask if it is real', 'Ignore the link and check using the official bank app or website', 'Forward it to your friends as a warning',
+ 'c', 'Never use links from unexpected messages. Open the official app or website yourself.'),
+('A caller from "your bank" asks for the OTP to cancel a suspicious transaction. What is correct?',
+ 'Share it, since they are from the bank', 'Never share it. Hang up and call the bank yourself', 'Share only the last 3 digits', 'Share it if they know your name',
+ 'b', 'Banks never ask for OTPs. Scammers often know your name from leaked data.'),
+('Which password is the strongest?',
+ 'Isha@1234', 'isha2004', 'Blue-Tiger-Rain-Lamp-47', 'password123',
+ 'c', 'Long passphrases of random words are hard to guess and easy to remember.'),
+('What does multifactor authentication (MFA) do?',
+ 'Makes your password longer', 'Adds a second proof of identity when you log in', 'Hides your IP address', 'Removes viruses',
+ 'b', 'MFA protects your account even if your password is stolen.'),
+('Which web address is most likely to be fake?',
+ 'https://www.amazon.in', 'https://www.sbi.co.in', 'http://amazon-secure-login.top/verify', 'https://www.google.com',
+ 'c', 'Look-alike domains with extra words and unusual endings are common in scams.'),
+('Someone offers a job or prize but asks you to pay a small registration fee first. This is most likely:',
+ 'A normal process', 'A scam', 'A government rule', 'A tax requirement',
+ 'b', 'Genuine jobs and prizes do not ask you to pay to receive them.'),
+('A caller says they are police and you are under "digital arrest" on video call, and asks you to transfer money. What is true?',
+ 'Police can arrest people over video calls', 'You must pay to avoid arrest', 'This is a scam. Real agencies do not do this', 'You should stay on the call',
+ 'c', 'There is no such thing as a digital arrest. Disconnect and report it to 1930.'),
+('You think you have been scammed online. What should you do first?',
+ 'Wait and see', 'Call your bank immediately and report at cybercrime.gov.in or 1930', 'Delete all your messages', 'Post about it on social media',
+ 'b', 'Quick action can block transfers. Keep evidence and do not delete messages.');

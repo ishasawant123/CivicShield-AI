@@ -1,0 +1,32 @@
+.auth-wrap { display: flex; justify-content: center; padding: 50px 16px; }
+.auth-card {
+  width: 100%; max-width: 440px; background: var(--white);
+  border: 1px solid var(--border); border-radius: var(--radius);
+  box-shadow: var(--shadow); padding: 34px;
+}
+.auth-card h2 { margin-bottom: 4px; }
+.auth-sub { color: var(--muted); margin-bottom: 22px; }
+
+.auth-card label { display: block; font-weight: 600; margin: 14px 0 6px; }
+.auth-card input {
+  width: 100%; padding: 11px 12px; border: 1px solid var(--border);
+  border-radius: 8px; font-size: 1rem; background: var(--bg);
+}
+.auth-card input:focus { outline: 2px solid var(--primary); background: var(--white); }
+
+.pw-field { position: relative; }
+.pw-field input { padding-right: 64px; }
+.pw-toggle {
+  position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+  background: none; border: none; color: var(--primary);
+  font-weight: 600; cursor: pointer;
+}
+
+.strength { height: 6px; background: var(--border); border-radius: 4px; margin-top: 8px; overflow: hidden; }
+.strength-bar { height: 100%; width: 0; transition: 0.25s; }
+.hint { display: block; color: var(--muted); margin-top: 4px; font-size: 0.85rem; }
+.hint.ok { color: #166534; }
+.hint.bad { color: #991b1b; }
+
+.btn-block { width: 100%; margin-top: 22px; padding: 12px; font-size: 1rem; }
+.auth-switch { text-align: center; margin-top: 18px; color: var(--muted); }

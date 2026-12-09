@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block title %}Digital Threat Analyzer – CivicShield AI{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/cyber.css') }}">
+{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container narrow">
+    <h2>🔍 Digital Threat Analyzer</h2>
+    <p class="form-sub">Check a suspicious message or link for common scam warning signs.</p>
+
+    <div class="notice">
+      ⚠️ <strong>Never paste real passwords, OTPs, PINs or card numbers here.</strong>
+      This tool analyses the text only. It never opens the link.
+    </div>
+
+    <div class="tabs">
+      <button class="tab active" data-panel="panel-message">Suspicious message</button>
+      <button class="tab" data-panel="panel-url">Suspicious URL</button>
+      <button class="tab" data-panel="panel-learn">Scam awareness</button>
+    </div>
+
+    <div class="tab-panel" id="panel-message">
+      <textarea id="messageInput" rows="6" maxlength="2000"
+        placeholder="Paste the SMS, email or chat message here..."></textarea>
+      <button class="btn btn-primary" id="messageBtn">Analyze message</button>
+    </div>
+
+    <div class="tab-panel" id="panel-url" hidden>
+      <input type="text" id="urlInput" maxlength="2000"
+        placeholder="e.g. http://example-bank-login.xyz/verify">
+      <button class="btn btn-primary" id="urlBtn">Analyze URL</button>
+    </div>
+
+    <div class="tab-panel" id="panel-learn" hidden>
+      <div class="learn-card"><h4>Fake bank / KYC messages</h4>
+        <p>Claims your account will be blocked unless you update KYC through a link. Banks do not do this by SMS links.</p></div>
+      <div class="learn-card"><h4>OTP and "customer care" calls</h4>
+        <p>Someone asks for an OTP "to cancel a transaction" or "to receive a refund". An OTP is only ever for you.</p></div>
+      <div class="learn-card"><h4>Prize, lottery and job offers</h4>
+        <p>You must pay a small fee first to claim a prize or job. Real prizes and jobs do not ask for fees.</p></div>
+      <div class="learn-card"><h4>"Digital arrest" and fake officials</h4>
+        <p>Callers pose as police or customs and demand money. Real agencies do not arrest people over video calls.</p></div>
+      <div class="learn-card"><h4>Remote access apps</h4>
+        <p>Scammers ask you to install apps like AnyDesk to "fix" a problem, which gives them control of your phone.</p></div>
+      <div class="learn-card"><h4>Where to report</h4>
+        <p>National Cyber Crime Reporting Portal: <strong>cybercrime.gov.in</strong> or helpline <strong>1930</strong>. Also inform your bank immediately.</p></div>
+    </div>
+
+    <div id="resultBox" class="threat-result" hidden></div>
+
+    {% if history %}
+    <h3 class="history-title">Your recent checks</h3>
+    <table class="history">
+      <thead><tr><th>Date</th><th>Type</th><th>Excerpt</th><th>Risk</th></tr></thead>
+      <tbody>
+        {% for h in history %}
+        <tr>
+          <td>{{ h.checked_at.strftime('%d %b, %I:%M %p') }}</td>
+          <td>{{ h.input_type|capitalize }}</td>
+          <td class="excerpt">{{ h.input_excerpt }}</td>
+          <td><span class="risk risk-{{ h.risk_level }}">{{ h.risk_level|capitalize }}</span></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    <small class="hint">Only a short excerpt is saved, with long numbers and link details removed.</small>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/threat_analyzer.js') }}"></script>
+{% endblock %}

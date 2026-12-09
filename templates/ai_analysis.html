@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}AI Photo Analysis – CivicShield AI{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/civic.css') }}">
+{% endblock %}
+
+{% block content %}
+<section class="form-wrap">
+  <div class="form-card">
+    <h2>🤖 AI Infrastructure Analysis</h2>
+    <p class="form-sub">Upload a photo and the AI will suggest what kind of issue it shows.</p>
+
+    <div class="ai-note">
+      The AI only <strong>suggests</strong> a category and can be wrong. You always confirm the final choice.
+      The photo is analysed and not stored on this page.
+    </div>
+
+    <label for="photo">Photo (JPG or PNG, max 5 MB)</label>
+    <input type="file" id="photo" accept="image/jpeg,image/png">
+    <img id="preview" class="preview" alt="Photo preview" hidden>
+    <small id="photoError" class="hint bad"></small>
+
+    <button type="button" class="btn btn-primary btn-block" id="analyzeBtn" disabled>Analyze photo</button>
+
+    <div id="aiResult" class="ai-result" hidden></div>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/ai_analysis.js') }}"></script>
+{% endblock %}

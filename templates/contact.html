@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Contact – CivicShield AI{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/civic.css') }}">
+{% endblock %}
+
+{% block content %}
+<section class="form-wrap">
+  <div class="form-card" style="border-top-color: var(--primary)">
+    <h2>Contact Us</h2>
+    <p class="form-sub">Questions, feedback or suggestions? Send us a message.</p>
+
+    <form method="POST" novalidate>
+      <label for="name">Name</label>
+      <input type="text" id="name" name="name" maxlength="100" value="{{ form.get('name', '') }}" required>
+
+      <label for="email">Email</label>
+      <input type="text" id="email" name="email" maxlength="120" value="{{ form.get('email', '') }}" required>
+
+      <label for="message">Message</label>
+      <textarea id="message" name="message" rows="6" maxlength="2000" required>{{ form.get('message', '') }}</textarea>
+
+      <button type="submit" class="btn btn-primary btn-block">Send message</button>
+    </form>
+  </div>
+</section>
+{% endblock %}

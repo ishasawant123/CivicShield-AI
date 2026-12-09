@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Analytics – CivicShield AI{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    <h2>📊 Analytics and Safety Reports</h2>
+    <p class="sub">Combined statistics from all users. No personal details are shown, and the two modules are reported separately.</p>
+
+    <!-- ========== URBAN SAFETY ========== -->
+    <div class="panel panel-urban">
+      <h3>🏙️ Urban Safety</h3>
+      <div class="stats stats-2">
+        <div class="stat"><b>{{ summary.complaints }}</b><span>Total complaints</span></div>
+        <div class="stat"><b>{{ summary.resolution_rate }}%</b><span>Resolution rate</span></div>
+      </div>
+      <div class="chart-grid">
+        <div class="chart-box"><h4>Complaints by category</h4><canvas id="chCategories"></canvas></div>
+        <div class="chart-box"><h4>Complaints by status</h4><canvas id="chStatus"></canvas></div>
+        <div class="chart-box wide"><h4>Complaints per month (last 6 months)</h4><canvas id="chMonths"></canvas></div>
+      </div>
+    </div>
+
+    <!-- ========== DIGITAL SAFETY ========== -->
+    <div class="panel panel-cyber" style="margin-top:26px">
+      <h3>🔐 Digital Safety</h3>
+      <div class="stats stats-4">
+        <div class="stat"><b>{{ summary.assessments }}</b><span>Assessments taken</span></div>
+        <div class="stat"><b>{{ summary.avg_score if summary.avg_score is not none else '–' }}</b><span>Average score /100</span></div>
+        <div class="stat"><b>{{ summary.quiz_pct ~ '%' if summary.quiz_pct is not none else '–' }}</b><span>Average quiz score</span></div>
+        <div class="stat"><b>{{ summary.threat_checks }}</b><span>Messages/links checked</span></div>
+      </div>
+      <div class="chart-grid">
+        <div class="chart-box"><h4>Assessment results</h4><canvas id="chResults"></canvas></div>
+        <div class="chart-box"><h4>Threat check risk levels</h4><canvas id="chThreats"></canvas></div>
+        <div class="chart-box wide"><h4>Most common main concerns (knowledge gaps)</h4><canvas id="chConcerns"></canvas></div>
+      </div>
+      <p class="note">Assessment scores reflect self-reported habits, not how secure anyone's devices actually are.</p>
+    </div>
+
+    <script id="analyticsData" type="application/json">{{ data|tojson }}</script>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+<script src="{{ url_for('static', filename='js/analytics.js') }}"></script>
+{% endblock %}

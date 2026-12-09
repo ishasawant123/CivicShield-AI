@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Login – CivicShield AI{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/auth.css') }}">
+{% endblock %}
+
+{% block content %}
+<section class="auth-wrap">
+  <div class="auth-card">
+    <h2>Welcome back</h2>
+    <p class="auth-sub">Log in to report issues and view your safety results.</p>
+
+    <form method="POST" novalidate>
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" value="{{ email or '' }}" required>
+
+      <label for="password">Password</label>
+      <div class="pw-field">
+        <input type="password" id="password" name="password" required>
+        <button type="button" class="pw-toggle" data-target="password">Show</button>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-block">Log in</button>
+    </form>
+
+    <p class="auth-switch">New here? <a href="/register">Create an account</a></p>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/auth.js') }}"></script>
+{% endblock %}

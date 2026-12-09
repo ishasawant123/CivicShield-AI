@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}{{ c.complaint_no }} – Admin{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container narrow">
+    <a href="/admin">← Back to admin dashboard</a>
+    <h2 style="margin-top:10px">{{ c.complaint_no }}
+      <span class="badge badge-{{ c.status }}">{{ statuses[c.status] }}</span></h2>
+
+    <div class="a-card">
+      <p><strong>Category:</strong> {{ categories[c.category] }}</p>
+      <p><strong>Reported by:</strong> {{ c.full_name }} ({{ c.email }})</p>
+      <p><strong>Date:</strong> {{ c.created_at.strftime('%d %b %Y, %I:%M %p') }}</p>
+      {% if c.address %}<p><strong>Address:</strong> {{ c.address }}</p>{% endif %}
+      {% if c.latitude is not none and c.longitude is not none %}
+        <p><strong>Coordinates:</strong> {{ c.latitude }}, {{ c.longitude }}</p>
+      {% endif %}
+      <p><strong>Description:</strong><br>{{ c.description }}</p>
+      {% for i in images %}
+        <img class="a-photo" src="{{ url_for('civic.complaint_image', filename=i.image_path) }}" alt="Complaint photo">
+      {% endfor %}
+    </div>
+
+    <div class="a-card">
+      <h3>Update status</h3>
+      <form method="POST">
+        <label for="status">New status</label>
+        <select id="status" name="status">
+          {% for key, label in statuses.items() %}
+            <option value="{{ key }}" {{ 'selected' if key == c.status }}>{{ label }}</option>
+          {% endfor %}
+        </select>
+        <label for="remarks">Remarks (shown in history)</label>
+        <input type="text" id="remarks" name="remarks" maxlength="255"
+               placeholder="e.g. Repair team assigned">
+        <button type="submit" class="btn btn-primary">Save</button>
+      </form>
+    </div>
+
+    <div class="a-card">
+      <h3>Status history</h3>
+      <ul class="plain">
+        {% for h in history %}
+        <li>
+          <span>
+            <strong>{{ (h.old_status or 'new')|replace('_',' ')|capitalize }} → {{ h.new_status|replace('_',' ')|capitalize }}</strong>
+            {% if h.remarks %}<br><small>{{ h.remarks }}</small>{% endif %}
+          </span>
+          <small>{{ h.full_name }} · {{ h.changed_at.strftime('%d %b, %I:%M %p') }}</small>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+</section>
+{% endblock %}

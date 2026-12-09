@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block title %}CivicShield AI – Safer Streets. Safer Digital Lives.{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+  <div class="container">
+    <h1>Safer Streets. Safer Digital Lives.</h1>
+    <p>One platform to report unsafe public infrastructure and protect yourself from online threats.</p>
+    <a href="/register" class="btn btn-primary">Get Started</a>
+    <a href="/about" class="btn btn-outline">Learn More</a>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <h2 class="section-title">Choose Your Safety Module</h2>
+    <p class="section-sub">Two types of safety, one account, one dashboard.</p>
+
+    <div class="grid-2">
+      <div class="card card-urban">
+        <h3>🏙️ Urban Safety</h3>
+        <p>Report a problem in your city and track it until it is resolved.</p>
+        <ul>
+          <li>Potholes and damaged roads</li>
+          <li>Broken streetlights</li>
+          <li>Illegal garbage dumping</li>
+          <li>Water leakage</li>
+        </ul>
+        <a href="/report-issue" class="btn btn-primary">Report an Issue</a>
+      </div>
+
+      <div class="card card-cyber">
+        <h3>🔐 Digital Safety</h3>
+        <p>Protect yourself from online threats and improve your security habits.</p>
+        <ul>
+          <li>Check suspicious messages and links</li>
+          <li>Take a cybersecurity risk assessment</li>
+          <li>Learn to spot scams</li>
+          <li>Test yourself with quizzes</li>
+        </ul>
+        <a href="/threat-analyzer" class="btn btn-primary">Analyze a Threat</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="background: var(--white);">
+  <div class="container">
+    <h2 class="section-title">How It Works</h2>
+    <p class="section-sub">Simple steps, whichever module you use.</p>
+
+    <div class="grid-3">
+      <div class="card"><h3>1. Create an account</h3><p>Register once to use both modules.</p></div>
+      <div class="card"><h3>2. Report or analyze</h3><p>Submit a civic issue or check a suspicious message.</p></div>
+      <div class="card"><h3>3. Track and learn</h3><p>Follow complaint status and review your safety results on one dashboard.</p></div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

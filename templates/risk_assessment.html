@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% block title %}Cybersecurity Risk Assessment – CivicShield AI{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/cyber.css') }}">
+{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container narrow">
+
+    {% if result %}
+    <!-- ============ RESULT ============ -->
+    <div class="result-card result-{{ result.result }}">
+      <h2>Your Digital Safety Assessment</h2>
+      <div class="score-row">
+        <div class="score-circle">{{ result.score }}<small>/100</small></div>
+        <div>
+          <div class="result-label">{{ result.result_label }}</div>
+          {% if result.main_concern %}
+            <p><strong>Main concern:</strong> {{ result.main_concern }}</p>
+          {% else %}
+            <p>No weak areas found. Keep it up!</p>
+          {% endif %}
+        </div>
+      </div>
+
+      {% if result.recommendations %}
+        <h3>Recommended improvements</h3>
+        <ol class="rec-list">
+          {% for r in result.recommendations %}
+            <li>
+              <span class="tag tag-{{ r.answer }}">{{ 'Not doing' if r.answer == 'no' else 'Sometimes' }}</span>
+              {{ r.text }}
+            </li>
+          {% endfor %}
+        </ol>
+      {% endif %}
+
+      <p class="disclaimer">
+        This score is based on your own answers about your habits. It is not a
+        guarantee of how secure your devices or accounts actually are.
+      </p>
+      <a href="/risk-assessment" class="btn btn-primary">Retake assessment</a>
+    </div>
+
+    {% else %}
+    <!-- ============ QUESTIONNAIRE ============ -->
+    <h2>🔐 Cybersecurity Risk Assessment</h2>
+    <p class="form-sub">Answer honestly. This takes about 2 minutes and the answers are not shared.</p>
+
+    <div class="progress"><div class="progress-bar" id="progressBar"></div></div>
+    <small class="hint" id="progressText">0 of {{ questions|length }} answered</small>
+
+    <form method="POST" id="assessForm" novalidate>
+      {% for q in questions %}
+      <fieldset class="q-card">
+        <legend>{{ loop.index }}. {{ q.question_text }}</legend>
+        <label class="opt"><input type="radio" name="q{{ q.id }}" value="yes"
+               {{ 'checked' if answers.get(q.id) == 'yes' }}> Yes</label>
+        <label class="opt"><input type="radio" name="q{{ q.id }}" value="sometimes"
+               {{ 'checked' if answers.get(q.id) == 'sometimes' }}> Sometimes</label>
+        <label class="opt"><input type="radio" name="q{{ q.id }}" value="no"
+               {{ 'checked' if answers.get(q.id) == 'no' }}> No</label>
+      </fieldset>
+      {% endfor %}
+
+      <button type="submit" class="btn btn-primary btn-block">See my result</button>
+    </form>
+    {% endif %}
+
+    {% if history %}
+    <h3 class="history-title">Your previous assessments</h3>
+    <table class="history">
+      <thead><tr><th>Date</th><th>Score</th><th>Result</th><th>Main concern</th></tr></thead>
+      <tbody>
+        {% for h in history %}
+        <tr>
+          <td>{{ h.taken_at.strftime('%d %b %Y, %I:%M %p') }}</td>
+          <td>{{ h.score }}/100</td>
+          <td>{{ labels[h.result] }}</td>
+          <td>{{ h.main_concern or '—' }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% endif %}
+
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/risk_assessment.js') }}"></script>
+{% endblock %}

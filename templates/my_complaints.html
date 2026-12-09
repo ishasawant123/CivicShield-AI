@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}My Complaints – CivicShield AI{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/civic.css') }}">
+{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    <div class="page-head">
+      <div>
+        <h2>My Civic Complaints</h2>
+        <p class="form-sub">Track the status of every issue you have reported.</p>
+      </div>
+      <a href="/report-issue" class="btn btn-primary">+ New report</a>
+    </div>
+
+    <div class="filters">
+      <a href="/my-complaints" class="chip {{ 'chip-on' if not current_status }}">All</a>
+      {% for key, label in statuses.items() %}
+        <a href="/my-complaints?status={{ key }}"
+           class="chip {{ 'chip-on' if current_status == key }}">{{ label }}</a>
+      {% endfor %}
+    </div>
+
+    {% if complaints %}
+      <div class="complaint-list">
+        {% for c in complaints %}
+        <article class="complaint">
+          {% if c.image_path %}
+            <img src="{{ url_for('civic.complaint_image', filename=c.image_path) }}" alt="Complaint photo" class="thumb">
+          {% else %}
+            <div class="thumb thumb-empty">No photo</div>
+          {% endif %}
+
+          <div class="complaint-body">
+            <div class="complaint-top">
+              <strong>{{ c.complaint_no }}</strong>
+              <span class="badge badge-{{ c.status }}">{{ statuses[c.status] }}</span>
+            </div>
+            <div class="complaint-cat">{{ categories[c.category] }}</div>
+            <p>{{ c.description }}</p>
+            <small class="hint">
+              {% if c.address %}📍 {{ c.address }} · {% endif %}
+              Reported {{ c.created_at.strftime('%d %b %Y, %I:%M %p') }}
+            </small>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="empty">
+        <p>No complaints found.</p>
+        <a href="/report-issue" class="btn btn-primary">Report your first issue</a>
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

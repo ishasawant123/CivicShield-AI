@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Civic Issues Map – CivicShield AI{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/civic.css') }}">
+{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    <h2>🗺️ Civic Issues Map</h2>
+    <p class="form-sub">Reported problems across the city. Only complaints with a saved location are shown.</p>
+
+    <div class="map-filters">
+      <select id="fCategory">
+        <option value="">All categories</option>
+        {% for k, l in categories.items() %}<option value="{{ k }}">{{ l }}</option>{% endfor %}
+      </select>
+      <select id="fStatus">
+        <option value="">All statuses</option>
+        {% for k, l in statuses.items() %}<option value="{{ k }}">{{ l }}</option>{% endfor %}
+      </select>
+      <span id="mapCount" class="hint"></span>
+    </div>
+
+    <div id="map"></div>
+
+    <div class="legend">
+      <span><i style="background:#3b82f6"></i>Submitted</span>
+      <span><i style="background:#f59e0b"></i>Under review</span>
+      <span><i style="background:#8b5cf6"></i>In progress</span>
+      <span><i style="background:#16a34a"></i>Resolved</span>
+      <span><i style="background:#dc2626"></i>Rejected</span>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="{{ url_for('static', filename='js/issues_map.js') }}"></script>
+{% endblock %}
